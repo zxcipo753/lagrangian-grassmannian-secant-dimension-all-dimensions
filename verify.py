@@ -7,11 +7,11 @@ python3 -I -B -W error verify.py.
 All matrices are constructed here. There are no network calls, file inputs,
 floating-point calculations, optional dependencies or cached certificates.
 
-Related constructions by Qian Peng and Peiwei Wu, December 30, 2026:
-  Secant Dimensions of Complex Spinor Varieties, commit fa4537f,
-  https://github.com/zxcipo753/spinor-variety-secant-dimension-all-dimensions
-  Secants of Chow varieties of split forms and the quadratic exception,
-  https://doi.org/10.5281/zenodo.25801263
+Related constructions (records of 30 December 2026)
+  Secants of Chow varieties of split forms and the quadratic exception
+  https://doi.org/10.5281/zenodo.25801263 (https://zenodo.org/records/25801264)
+  Secant Dimensions of Complex Spinor Varieties
+  https://doi.org/10.5281/zenodo.25804035 (https://zenodo.org/records/25804036)
 """
 
 from collections import Counter

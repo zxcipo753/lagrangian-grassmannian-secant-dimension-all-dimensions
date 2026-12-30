@@ -1,9 +1,9 @@
 # Secant Dimensions of Complex Lagrangian Grassmannians
 
-Qian Peng and Peiwei Wu · December 30, 2026  
-Corresponding author: [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+Peiwei Wu and Qian Peng · December 30, 2026 · Version 1.0.1  
+Corresponding author Qian Peng · [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py)
+[Manuscript source](main.tex) · [Verification program](verify.py)
 
 ## The dimension formula
 
@@ -37,37 +37,51 @@ $42-40=2$. Section 2 proves the upper bounds on a dense family and
 specifies a signed integral $40\times40$ tangent minor of determinant
 $-96$.
 
+For $n\ge5$ and $1\le r<\lfloor N_n/s_n\rfloor$, a general point of
+$\sigma_r(X_n)$ lies in the span of a unique unordered set of $r$
+points of $X_n$. This follows from the dimension formula and
+[Massarenti and Mella's criterion](https://doi.org/10.1215/00127094-2023-0072).
+At the floor itself the dimension count gives finiteness and leaves
+the number of decompositions undetermined.
+
 ## How the proof works
 
-At $n=13$ the $29\,070$ tangents must account for every ambient
-direction. After a hyperbolic pair is split off, one component falls
-short by 38 dimensions. Ten pairs and one triple of points lift
-$10\cdot3+8=38$ relations into this component. A second cut produces
-individually movable lines. The proof reserves these lines until the
-larger subspaces have been inserted.
+For $n=13$, the $29\,070$ tangents must span every ambient direction.
+After a symplectic pair is split off, two consecutive choices for
+the number of planes projecting onto the pair leave a deficit of 38
+or a surplus of 39 in one component. Ten pairs and one triple of
+points recover $10\cdot3+8=38$ directions from relations in another
+component. A second splitting produces lines that move independently.
+Setting them aside leaves room to prove independence of the larger
+subspaces.
 
-The geometric arguments, generic-rank assertions and uniform estimates
-are proved in the paper. The construction is related to two works of
-Qian Peng and Peiwei Wu, both dated December 30, 2026.
+The two related papers below develop the restriction argument for
+split forms and the construction with pairs and triples for spinors.
+The dates link to the records used in the paper.
 
-- [Secant Dimensions of Complex Spinor Varieties](https://github.com/zxcipo753/spinor-variety-secant-dimension-all-dimensions),
-  commit [`fa4537f`](https://github.com/zxcipo753/spinor-variety-secant-dimension-all-dimensions/commit/fa4537f).
-- [Secants of Chow varieties of split forms and the quadratic exception](https://doi.org/10.5281/zenodo.25801263).
+- [Secants of Chow varieties of split forms and the quadratic exception](https://doi.org/10.5281/zenodo.25801263)
+  ([30 December 2026](https://zenodo.org/records/25801264)).
+- [Secant Dimensions of Complex Spinor Varieties](https://doi.org/10.5281/zenodo.25804035)
+  ([30 December 2026](https://zenodo.org/records/25804036)).
 
-## Reproducing the checks
+The [Baur–Draisma–de Graaf project](https://github.com/Brian141421/BDdGLeanFormalization-release)
+reports a result for ordinary Grassmannians in the full exterior
+power. The dimension proof here treats isotropic planes in the
+primitive subspace and uses no rank claim from that project.
 
-Run from this directory with Python 3.8 or later and Tectonic.
+## Reproducing the calculations
+
+The verifier requires Python 3.8 or later, with assertions enabled.
+It uses the standard library and reads no external data.
 
 ~~~sh
-shasum -a 256 -c SHA256SUMS.txt
 OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
-tectonic -X compile main.tex
 ~~~
 
-Check the distributed files before recompiling, since a new PDF may have
-a different creation timestamp. The verifier uses only the Python
-standard library and reads no external data. Its assertions must be
-enabled.
+The proof uses the binary ranks for $5\le n\le9$ and the integer
+allocations for $10\le n\le19$. The latter use the 365 independent
+tangents from $n=9$ at $n=10$. The geometric arguments and the
+uniform estimates for $n\ge20$ are proved in the paper.
 
 | Range | What the program checks |
 |---|---|
@@ -77,9 +91,8 @@ enabled.
 | $n\ge20$ | Nonnegative forward differences of the cleared polynomials used in Section 7. Further numerical examples check individual allocations. |
 
 The program also checks sample signed lifts and projections for
-$10\le n\le20$. The proof for arbitrary dimensions is in Sections 3–7.
-For $10\le n\le19$ the program checks counts and inequalities without
-constructing the full tangent matrices.
+$10\le n\le20$. For $10\le n\le19$ the program checks counts and
+inequalities without constructing the full tangent matrices.
 
 A successful run ends with
 

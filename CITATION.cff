@@ -1,18 +1,41 @@
 cff-version: "1.2.0"
-message: "Please cite the authors and the accompanying preprint when using this verification software."
+message: "Please cite the accompanying paper when using the verification software."
 type: software
 title: "Secant Dimensions of Complex Lagrangian Grassmannians"
 authors:
-  - given-names: "Qian"
-    family-names: "Peng"
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-  - given-names: "Peiwei"
-    family-names: "Wu"
-    orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
+contact:
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+version: "1.0.1"
 date-released: "2026-12-30"
 repository-code: "https://github.com/zxcipo753/lagrangian-grassmannian-secant-dimension-all-dimensions"
+preferred-citation:
+  type: unpublished
+  title: "Secant Dimensions of Complex Lagrangian Grassmannians"
+  authors:
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: "Peng"
+      given-names: "Qian"
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  contact:
+    - family-names: "Peng"
+      given-names: "Qian"
+      email: "qianpeng@student.unimelb.edu.au"
+  version: "1.0.1"
+  date-released: "2026-12-30"
+  year: 2026
+  url: "https://github.com/zxcipo753/lagrangian-grassmannian-secant-dimension-all-dimensions"
 keywords:
   - "Lagrangian Grassmannians"
   - "secant varieties"
