@@ -1,0 +1,27 @@
+{
+  "title": "Secant Dimensions of Complex Lagrangian Grassmannians",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-30",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "Every secant variety of the complex Lagrangian Grassmannian LG(n, 2n) in its minimal embedding, for n ≥ 3, has the expected dimension except the third and fourth secants of LG(4, 8), whose projective dimensions are 31 and 39. This proves the conjecture of Boralevi and Buczyński. The difficulty is to control sums of tangent spaces when the number of tangent directions is close to the dimension of the ambient representation. Splitting off a hyperbolic pair gives two smaller Lagrangian representations and a space of primitive forms. Points projecting onto the entire pair contribute tangents to a nonmaximal isotropic Grassmannian in the third space. To correct the rounding error in its dimension count, we specialize pairs and triples of points and lift relations among their projected tangents. The lifts give three and eight independent directions, respectively. A second splitting produces lines that move independently, leaving enough room to insert the remaining subspaces by a stationarity argument. Uniform estimates apply for n ≥ 20. Exact tangent matrices and integer calculations settle the smaller dimensions.",
+  "keywords": [
+    "Lagrangian Grassmannians",
+    "secant varieties",
+    "symplectic representations",
+    "defectivity"
+  ],
+  "language": "eng"
+}

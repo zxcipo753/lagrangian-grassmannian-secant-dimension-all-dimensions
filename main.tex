@@ -1,0 +1,1471 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=27mm,top=22mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{31,47,68}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink]{hyperref}
+\hypersetup{pdftitle={Secant Dimensions of Complex Lagrangian Grassmannians},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfkeywords={Lagrangian Grassmannians, secant varieties, symplectic representations, defectivity}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\spn}[1]{\langle #1\rangle}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{doi:\nolinkurl{#1}}}}
+\DeclareMathOperator{\LG}{LG}
+\DeclareMathOperator{\IG}{IG}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\Large\bfseries \@title\par}\vspace{1.1em}
+    {\large\lineskip .5em\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vspace{.6em}\@date
+  \end{center}\vspace{.25em}}
+\makeatother
+
+\title{Secant Dimensions of Complex Lagrangian Grassmannians}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every secant variety of the complex Lagrangian Grassmannian
+$\LG(n,2n)$ in its minimal embedding, for $n\ge3$, has the expected
+dimension except the third and fourth secants of $\LG(4,8)$, whose
+projective dimensions are $31$ and $39$.
+This proves the conjecture of Boralevi and Buczy\'nski.
+The difficulty is to control sums of tangent spaces when the number
+of tangent directions is close to the dimension of the ambient
+representation. Splitting off a hyperbolic pair gives two smaller
+Lagrangian representations and a space of primitive forms. Points
+projecting onto the entire pair contribute tangents to a nonmaximal
+isotropic Grassmannian in the third space. To correct the rounding
+error in its dimension count, we specialize pairs and triples of points
+and lift relations among their projected tangents. The lifts give three
+and eight independent directions, respectively. A second splitting
+produces lines that move independently, leaving enough room to insert
+the remaining subspaces by a stationarity argument. Uniform estimates
+apply for $n\ge20$. Exact tangent matrices and integer calculations
+settle the smaller dimensions.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+
+Let $X_n=\LG(n,2n)$ parametrize the Lagrangian subspaces of a complex
+symplectic space of dimension $2n$. We use the Pl\"ucker embedding in its
+linear span. The variety $\sigma_r(X_n)$ is the closure of the union of
+the projective spans of $r$ points of $X_n$. A hat denotes the affine cone.
+Write
+\[
+ s_n=1+\binom{n+1}{2},\qquad
+ N_n=\binom{2n}{n}-\binom{2n}{n-2}
+     =\frac{1}{n+2}\binom{2n+2}{n+1}=C_{n+1}.
+\]
+These are the dimensions of $\widehat X_n$ and its vector space span,
+respectively.
+
+\begin{theorem}\label{main}
+For every $n\ge3$ and every $r\ge1$,
+\[
+ \dim\widehat{\sigma_r(X_n)}=
+ \begin{cases}
+ 32 & (n,r)=(4,3),\\
+ 40 & (n,r)=(4,4),\\
+ \min\{N_n,rs_n\} & \text{otherwise}.
+ \end{cases}
+\]
+The first order at which the secant fills its ambient space is
+$\lceil N_n/s_n\rceil$, except that it is five for $n=4$.
+\end{theorem}
+
+\paragraph{Why rounding matters.}
+For $n=13$, exactly $29\,070$ affine tangents of dimension $92$ must
+span a space of dimension $2\,674\,440$. Splitting off a symplectic
+pair singles out a component of dimension $1\,188\,640$. A plane
+containing one vector of the pair contributes $12$ directions there.
+A plane projecting onto the whole pair contributes $89$. With $b$
+planes of the latter kind we get
+\[
+ 12\cdot29\,070+77b
+ =\begin{cases}
+  1\,188\,640-38 & b=10\,906,\\
+  1\,188\,640+39 & b=10\,907.
+ \end{cases}
+\]
+We take $b=10\,906$. By moving ten pairs and one triple of the other
+planes together, we turn relations in a different component into
+$10\cdot3+8=38$ new directions here. Every direction is then accounted for.
+
+\subsection{Previous results and the critical orders}
+
+Theorem~\ref{main} proves Conjecture~1.2 of Boralevi and
+Buczy\'nski~\cite{BB}. Their Theorem~1.1 treats $r=3,4$ for $n\ge4$,
+and their Proposition~9.1 gives the computation through $n=8$.
+In particular, their projective dimensions $31$ and $39$ give the two
+affine dimensions in the theorem. At order three the defect is one.
+At order four the parameter defect in their Definition~3.1(3) is
+$4\cdot11-40=4$, while the codimension in the ambient space is
+$42-40=2$. The same dimensions occur in Russo's discussion of tangent
+hyperplanes and symplectic Monge--Amp\`ere equations
+\cite[Theorem~9.1]{Russo}, where $S_{r-1}$ denotes $\sigma_r$.
+
+Baur, Draisma and de Graaf~\cite{BDG} studied secant dimensions of
+minimal orbits by computing tangent ranks. Their Conjecture~4.1 concerns
+ordinary Grassmannians. Passing from all decomposable vectors to
+isotropic ones changes both the allowed tangent directions and the
+ambient representation. In particular, maximal rank for the ordinary
+Grassmannian does not imply the assertion here.
+Barbosa Freire, Massarenti and Rischter~\cite[Theorem~4.8]{FMR}
+proved nondefectivity for $r\le\lfloor(n+1)/2\rfloor$ by means of
+osculating spaces.
+
+The stationarity lemma of Blomenhofer and
+Casarotti~\cite[Lemma~3.2]{BC} controls how an intersection with a
+general subspace grows as one adds translates. For subspaces of several
+types there is also a rectangular form of stationarity
+\cite[Lemma~3.1]{BCJ}. We give the precise insertion estimate needed here,
+including its proof. There is a numerical point concerning the
+Lagrangian application in \cite{BC}. Display~(39) in the cited arXiv
+text gives $\frac12\binom{2n}{n}+2^{n-1}-1$. This yields $42$ at $n=4$
+but $126+16-1=141$ at $n=5$, whereas contraction gives
+$\binom{10}{5}-\binom{10}{3}=132$. We derive the representation
+dimensions below and use no numerical range from \cite[Theorem~4.16]{BC}.
+
+The ranks to be proved are most delicate at the two integers bracketing
+$N_n/s_n$. At the lower integer we need a direct sum, and at the upper
+integer we need the full ambient space. When the integers coincide we
+need both properties at once. The example above shows why even an
+estimate accurate to within one tangent dimension leaves a problem.
+
+\subsection{Outline of the argument}
+
+The idea of lifting relations under restriction occurs for split forms
+in \cite{Chow}, and the use of pairs and triples in an exterior algebra
+occurs for spinors in \cite{Spin}. Here contraction couples the component
+containing both letters of a symplectic pair to the one containing
+neither. We first project to the former and then work inside successive
+kernels. This puts the relations from the example into a primitive
+exterior power where we can identify their images explicitly.
+
+After establishing the tangent model and the exceptional ranks in
+\sect{model}, we prove the projection and insertion lemmas in
+\sect{principles}. The first projection in \sect{first} produces
+tangents to an isotropic Grassmannian one step below maximal dimension.
+The second projection in \sect{second} applies only to that part of the
+problem. There a pair of exterior powers yields one independently
+movable line. With enough such lines we can postpone the last few
+dimensions of every sum until the larger subspaces have been inserted.
+Sections~\ref{counts} and~\ref{uniform} carry out the count and the
+uniform estimates. Section~\ref{finite} gives the finite certificates.
+All geometric arguments and rank constructions used in the proof are
+given here.
+
+\section{Primitive forms, tangent spaces and the two defects}\label{model}
+
+We need a common model for Lagrangian planes and for the smaller
+isotropic planes that appear under projection. It also gives a short
+calculation in dimension eight, where four general tangents leave two
+directions unfilled.
+
+\subsection{The symplectic representation}
+
+Let $V_j$ have symplectic basis $e_1,f_1,\ldots,e_j,f_j$ with
+$\omega(e_i,f_l)=\delta_{il}$. Write $\partial$ for contraction by
+$\omega$ and $L$ for exterior multiplication by $\sum_i e_i\wedge f_i$.
+Put
+\[
+ \pr(j,d)=\ker\bigl(\partial:\Lambda^dV_j\longrightarrow\Lambda^{d-2}V_j\bigr),
+ \qquad
+ D(j,d)=\binom{2j}{d}-\binom{2j}{d-2}\quad(0\le d\le j).
+\]
+A negative exterior degree gives the zero space, and a negative lower
+binomial index gives zero.
+
+\begin{lemma}\label{primitive}
+For $0\le d\le j$, the space $\pr(j,d)$ is an irreducible
+$\Sp(V_j)$-module of dimension $D(j,d)$. For $d>j$ the kernel is zero.
+\end{lemma}
+\begin{proof}
+Give the ordered exterior monomials the orthonormal Hermitian metric.
+Then $\partial=L^*$. On degree $b$ the commutator $[\partial,L]$ is
+$(j-b)I$, since a pair with zero, one or two letters present contributes
+$1,0,-1$, respectively. Thus
+\[
+ \|Lz\|^2=\|\partial z\|^2+(j-b)\|z\|^2.
+\]
+This implies injectivity of $L$ below the middle degree and of
+$\partial$ above it. Surjectivity of contraction in degrees at most $j$
+follows by adjunction, proving the dimension formula.
+
+Consider a nonzero invariant subspace of $\pr(j,d)$. For the diagonal
+torus acting by $t_i,t_i^{-1}$ on $e_i,f_i$, every weight component
+of a vector of the subspace still belongs to it, by interpolation.
+Take a nonzero weight vector with as many singly occupied pairs as
+possible. Its weight fixes the corresponding letters. After factoring
+out their wedge, the vector is a linear combination of products of
+$p$ different $e_i\wedge f_i$ on the unused indices.
+
+If $p>0$, the coefficients cannot all be equal. The contraction of the
+constant sum has the same nonzero coefficient at every product of
+$p-1$ pairs. Two $p$-subsets differing by an exchange of $i$ and $l$
+therefore have unequal coefficients, since exchanges connect the
+$p$-subsets. Apply the symplectic transformation
+\[
+ f_i\longmapsto f_i+t e_l,\qquad f_l\longmapsto f_l+t e_i.
+\]
+The coefficient of $t$ at the monomial with $e_i,e_l$ and the common
+remaining factors is, up to sign, exactly this difference. The two
+subsets are its only sources. We obtain a weight with two more single
+letters, a contradiction. Thus $p=0$. Permuting pairs and interchanging
+$e_i,f_i$ with a sign now gives the line of
+$e_1\wedge\cdots\wedge e_d$. The symplectic group in this basis is
+closed under Hermitian adjoint, so an invariant subspace has an
+invariant orthogonal complement in $\pr(j,d)$. If both were nonzero,
+both would contain this line.
+\end{proof}
+
+We recall explicitly why the parameter spaces used below are
+irreducible. The maps $v\mapsto v+t\omega(u,v)u$ generate $\Sp(V_j)$.
+Indeed, if two vectors pair nontrivially, one such map carries the
+first to the second by using their difference for $u$. For any two
+nonzero vectors one can pass through a vector pairing nontrivially
+with both. Having matched the first vector of a symplectic basis, we
+match its partner in the affine hyperplane of vectors pairing to one
+with the first vector. The intermediate partner can avoid the two
+proper hyperplanes of vanishing pairing, and all the differences are
+orthogonal to the fixed vector. Continuing in the complement of each
+matched pair gives a bound of $4j$ on the number of maps. Allowing
+$t=0$ makes the whole group the image of an affine space, hence
+irreducible.
+
+Every isotropic frame extends to a symplectic basis. Choose dual
+partners by nondegeneracy, add linear combinations of the frame to
+cancel their pairings with one another, and complete in the symplectic
+complement. In detail, if $\omega(u_i,v_l)=\delta_{il}$ and
+$B_{il}=\omega(v_i,v_l)$, replacing $v_l$ by
+$v_l+\frac12\sum_i B_{il}u_i$ cancels $B$. Thus the group is transitive
+on isotropic frames. The variety $\IG(d,V_j)$ of isotropic $d$-planes
+is irreducible, and the lines $[U]=\Lambda^d U$ for these planes span
+$\pr(j,d)$ by Lemma~\ref{primitive}. At $d=j$ this is the fundamental
+representation with highest weight $\omega_j$, with highest weight line
+$[\,\spn{e_1,\ldots,e_j}\,]$. The Pl\"ucker image in this space is
+the minimal embedding of $X_j$, and $D(j,j)=N_j$ by binomial
+simplification.
+
+\subsection{The differential of addition}\label{diff}
+
+Fix a frame $u_1,\ldots,u_d$ with dual partners $v_1,\ldots,v_d$ as
+above, and write $W$ for the symplectic complement of the $d$ pairs.
+A graph chart has frame
+\[
+ u_i+\sum_l a_{li}v_l+w_i,\qquad w_i\in W,\qquad
+ a_{il}-a_{li}+\omega(w_i,w_l)=0 .
+\]
+The symmetric part of the matrix and the $w_i$ are free. The tangent
+to the affine cone at a nonzero frame wedge has the following basis.
+It contains the wedge itself, the diagonal replacements $u_i\mapsto v_i$,
+the sum of the replacements $u_i\mapsto v_l$ and $u_l\mapsto v_i$
+for each $i<l$, and the replacements $u_i\mapsto w$ for basis vectors
+$w$ of $W$. Each replacement keeps the original position in the wedge.
+The supports of these columns in the adapted exterior basis are
+disjoint. In particular the tangent dimension is
+\begin{equation}\label{t}
+ t(j,d)=s_d+2d(j-d).
+\end{equation}
+We use affine tangents throughout.
+
+The cone over $\sigma_r(X_n)$ is the closure of the image of addition
+of $r$ cone points. On a product of dense graph charts with nonzero
+scalar factors its dimension is the generic rank of the differential.
+Indeed, the dimension is the transcendence degree of the coordinate
+functions. A transcendence basis chosen among these functions extends
+to one of the parameter field, and the corresponding differentials
+are independent by separability in characteristic zero. Differentiating
+minimal polynomials puts the other differentials in their span.
+The image of the differential is exactly the sum of the $r$ tangents.
+Consequently $\min(N_n,rs_n)$ is an upper bound. To attain it for
+all $r$ it suffices to attain it at
+\begin{equation}\label{critical}
+ r_-=\floor{N_n/s_n},\qquad r_+=\ceil{N_n/s_n}.
+\end{equation}
+Indeed, we may delete summands from a direct sum and add summands to
+a spanning sum. A rank attained at any particular tuple is a lower
+bound for the generic rank, by the nonvanishing of a minor.
+
+\subsection{The first four tangents and the fifth point}\label{small}
+
+The two coordinate Lagrangians $E=\spn{e_i}$ and $F=\spn{f_i}$ have
+tangents supported in degrees $0,1$ and $n-1,n$ in the letters from $F$.
+They are disjoint for $n\ge3$. This settles $n=3$, since $2s_3=N_3=14$.
+
+\begin{proposition}\label{four}
+For $n=4$ the generic dimensions of sums of one through five tangents
+are $11,22,32,40,42$, respectively.
+\end{proposition}
+\begin{proof}
+A general pair is transverse and can be taken to $E,F$ by choosing
+dual bases. Following the normalization of \cite[Proposition~4.1]{BB},
+write the next two planes as symmetric graphs. The stabilizer of $E,F$
+acts by simultaneous congruence, so the first invertible form becomes
+$I$. The other form then has distinct eigenvalues on a dense open set.
+Its eigenvectors are orthogonal for the first form and each has
+nonzero norm by nondegeneracy. After normalization the second graph is
+$\diag(\lambda_1,\dots,\lambda_4)$.
+
+The first two tangents exhaust the primitive parts in degrees
+$0,1,3,4$ in $F$. For instance, in degree one contraction maps the
+$16$ monomials onto $\Lambda^2 E$, leaving a kernel of dimension $10$.
+The argument in degree three interchanges $E,F$. The remaining quotient
+has dimension $20$ and consists of the degree-two component. Its graph
+coordinates are the quadratic minors, so the radial column is in the
+span of the derivatives by Euler's identity.
+
+At a diagonal graph with entries $a_i$, the diagonal variations on
+the six coordinates with two diagonal replacements give
+\[
+ (b_i)_{i=1}^4\longmapsto (a_i b_j+a_j b_i)_{i<j}.
+\]
+At $I$ the rank is four since $b_i+b_j=0$ for all pairs forces $b=0$.
+For two graphs it is at most six, with equality at
+$\lambda=(1,2,3,4)$. Indeed an annihilator of the first map has zero
+sum at each vertex, hence
+\[
+ c_{12}=c_{34}=u,\quad c_{13}=c_{24}=v,\quad c_{14}=c_{23}=-u-v.
+\]
+The first two vertex equations for the second map give
+$-2u-v=-2u+v=0$.
+
+For a mixed derivative indexed by $i,j$, let $p,q$ be the remaining
+indices. Up to fixed signs this derivative is
+\[
+ (e_i\wedge f_i-e_j\wedge f_j)\wedge
+ (a_p f_p\wedge e_q+a_q e_p\wedge f_q).
+\]
+This follows by retaining just the terms of degree two in $F$.
+The two zero coordinates of its torus weights identify $\{i,j\}$,
+so the six pairs occupy disjoint weight spaces, also disjoint from the
+diagonal part. Each pair contributes one dimension at $I$ and two
+for both graphs because $\lambda_p\ne\lambda_q$. The generic ranks
+are therefore bounded above by, and attain,
+\[
+ 22+4+6=32,\qquad 22+6+12=40.
+\]
+
+To see the last two dimensions directly, the minors on disjoint row
+and column sets $12|34$ and $13|24$ have zero first derivatives at
+the diagonal graphs. Their coordinates vanish on the first two
+tangents as well. At the graph of the all-ones matrix their derivatives
+in a symmetric direction $B$ are
+\[
+ B_{13}+B_{24}-B_{14}-B_{23},\qquad
+ B_{12}+B_{34}-B_{14}-B_{23}.
+\]
+They are independent, so this fifth tangent completes the span.
+\end{proof}
+
+\paragraph{An integral minor at order four.}
+For the four planes $E,F,I,\diag(1,2,3,4)$ in that order, use partners
+$f_i$ at the graphs and at $E$, and $-e_i$ at $F$. Within each tangent
+take the wedge first, then for each $i$ in increasing order the
+diagonal derivative followed by the mixed derivatives with $j<i$ in
+increasing order of $j$. Keep all $22$ columns at $E,F$, all ten
+derivatives at $I$, and the six mixed and the first two diagonal
+derivatives at the last graph, preserving their order.
+A row is encoded by the sum of the bits of its exterior letters,
+starting with $2^0$ for $e_1$, $2^1$ for $f_1$, and so on in the
+order $e_1,f_1,\ldots,e_4,f_4$. Take the following rows in order.
+\[
+\begin{gathered}
+85,\ 86,\ 89,\ 83,\ 101,\ 71,\ 77,\ 149,\ 23,\ 29,\ 53,\\
+170,\ 169,\ 166,\ 163,\ 154,\ 139,\ 142,\ 106,\ 43,\ 46,\ 58,\\
+90,\ 102,\ 150,\ 105,\ 153,\ 165,\\
+99,\ 147,\ 75,\ 135,\ 27,\ 39,\ 78,\ 141,\ 30,\ 45,\ 54,\ 57 .
+\end{gathered}
+\]
+The first $22$ pivots are units with product $1$. Number the remaining
+columns from $1$ to $18$ and permute them into the order
+$(1,2,4,7,11,12,3,13,5,14,8,16,6,15,9,17,10,18)$.
+This permutation has $33$ inversions. The diagonal derivatives give
+\[
+ \begin{pmatrix}
+ 1&1&0&0&2&1\\
+ 1&0&1&0&3&0\\
+ 1&0&0&1&4&0\\
+ 0&1&1&0&0&3\\
+ 0&1&0&1&0&4\\
+ 0&0&1&1&0&0
+ \end{pmatrix}
+\]
+of determinant $8$. The six mixed blocks have determinants
+$1,2,1,3,2,1$ in row order. Thus the original $40\times40$ integral
+tangent minor has determinant $(-1)^{33}\cdot8\cdot12=-96$.
+
+\section{Projection and insertion of subspaces}\label{principles}
+
+In the larger dimensions we will separate the tangent sum into
+smaller problems. Two points require care. Projection of a primitive
+form can leave a nonprimitive term, and several columns produced by
+one specialization have to move together. We give the linear algebra
+that keeps track of both constraints.
+
+\subsection{A filtration from one hyperbolic pair}
+
+Let $V_{j+1}=V_j\oplus\spn{e,f}$ be an orthogonal symplectic sum.
+For $2\le d\le j+1$ write a primitive $d$-vector as
+\[
+ z_0+e\wedge z_++f\wedge z_-+e\wedge f\wedge z_2
+\]
+with the $z$'s in the exterior algebra of $V_j$. Contraction shows
+that $z_+,z_-,z_2$ are primitive and $\partial z_0=-z_2$.
+We call $z_2$ the double projection and $z_\pm$ the single projections.
+First project to $z_2$, then on its kernel to $(z_+,z_-)$, and
+finally on the joint kernel to $z_0$. The successive quotients are
+\begin{equation}\label{filtration}
+ \pr(j,d-2),\qquad \pr(j,d-1)\oplus\pr(j,d-1),\qquad \pr(j,d).
+\end{equation}
+Indeed $z_2$ lifts by taking $z_0=-Lz_2/(j-d+2)$, by the commutator
+in Lemma~\ref{primitive}. The other two lifts are immediate.
+All maps commute with $\Sp(V_j)$, and the final space vanishes at
+$d=j+1$. The kernel condition in the last step is essential for
+primitivity of $z_0$.
+
+A \emph{block} will mean a fixed linear subspace translated by one
+general group element. Different blocks of a list use independent
+group elements. Write $l$ for the sum of the individual dimensions
+of the blocks, called the load, and $D$ for the ambient dimension.
+The target rank is $\min(l,D)$ and the excess is $l-D$.
+
+\begin{lemma}\label{projection}
+For each input subspace take its image at the first step of
+\eqref{filtration}, the image of its own kernel at the second step,
+and its remaining kernel at the last step. The rank of the original
+sum is at least the sum of the ranks obtained at these steps.
+If each middle image is a direct sum in the two single projections,
+their ranks can be counted separately.
+
+Suppose each resulting list attains its target rank. If all the
+excesses are nonpositive or all are nonnegative, the original sum
+attains its target rank.
+\end{lemma}
+\begin{proof}
+For a projection $\pi$ and subspaces $U_i$,
+\[
+ \dim\sum_i U_i\ \ge\
+ \dim\sum_i\pi U_i+\dim\sum_i(U_i\cap\ker\pi),
+\]
+since the latter sum of kernels lies in the kernel on the entire sum.
+Iterating proves the rank bound. The loads add by rank-nullity for
+each $U_i$, and the ambient dimensions add by \eqref{filtration}.
+The sign condition thus gives $\sum_i\min(l_i,D_i)=\min(l,D)$,
+where $i$ now indexes the resulting lists.
+\end{proof}
+
+\paragraph{Common parameters and limits.}
+We may treat a group of inputs as a unit whenever its full dimension
+is accounted for. After constructing its subspaces we translate the
+entire unit by one element of $\Sp(V_j)$. In each separate list this
+gives the full product of the block parameters. Thus a nonempty open
+rank condition on any one list pulls back to a nonempty open condition
+on the product for all units. Finitely many of these hold simultaneously
+by irreducibility. This argument allows dependence between the different
+lists, while retaining every contribution of a given unit to the same
+list as a single block.
+
+We will also use limits after column operations invertible for nonzero
+parameter. A minor nonzero in the limit is nonzero for general values
+of the parameter. For a limit confined to the middle step of
+\eqref{filtration}, we use actual vectors of the first kernel for
+nonzero parameter and take the limit of their single projections.
+The double images stay fixed, and any columns counted in the last
+step must already belong to both kernels. A minor of the combined
+middle projection then gives the required rank before taking the
+limit. This argument only concerns the projected columns, so their
+lifts in the full space need not have finite limits.
+
+\subsection{Insertion with a dimension margin}
+
+A separately translated line increases the rank of any proper sum by
+one, since its orbit spans an irreducible module. This suggests leaving
+lines until last. The next lemma quantifies how much space they must
+reserve for the other blocks. Its proof uses the replacement argument
+of \cite[Lemma~3.2]{BC} with several types of summands.
+
+\begin{lemma}\label{insert}
+Let an irreducible algebraic group act irreducibly on a space of
+dimension $D$. Let $U$ be the general sum of an independently translated
+list of blocks, each of dimension at most $M$, and let $Z$ be a fresh
+general translate of a fixed $q$-plane. Then
+\begin{equation}\label{margin}
+ D-\dim U>(q-1)M\quad\Longrightarrow\quad U\cap Z=0 .
+\end{equation}
+If all entries and $Z$ belong to a single orbit, the threshold
+$(q-1)M$ can be replaced by $q(q-1)/2$.
+\end{lemma}
+\begin{proof}
+Suppose $U$ is proper and $\rho=\dim(U\cap Z)>0$ for general choices.
+We claim that adjoining a fresh copy of some type present in the list
+strictly increases the generic intersection dimension. Otherwise
+replace any entry by a general copy. The intersections before and
+after the replacement are contained in that for the enlarged list.
+All three have dimension $\rho$, so they coincide.
+
+Perform these replacements one at a time between two independently
+general lists, keeping $Z$ fixed. The finitely many maximal rank
+conditions on the sums, with and without $Z$, hold on a common
+nonempty open set of tuples. Fixing a general first list and $Z$ thus
+leaves a dense open set of second lists whose sums contain the same
+nonzero subspace $U\cap Z$. On the invariant open set of lists of
+maximal rank, containment of a fixed vector is closed by minors.
+Consequently the intersection of all sums on this open set is nonzero.
+It is invariant and proper, contradicting irreducibility.
+
+Repeating the strict increase fills the ambient space in at most
+$q-\rho$ additions. Indeed at intersection dimension $q$ a further
+increase would be impossible. Each addition enlarges the sum by at
+most $M$. In the single-orbit case each increment is $q$ minus the
+current generic intersection dimension, so the increments are bounded
+successively by $q-1,q-2,\ldots,1$. These give the two assertions.
+\end{proof}
+
+\begin{corollary}\label{lines}
+If the blocks left after setting aside separately translated lines
+have dimensions at most $M$ and total load at most $D-M^2$, the
+original list attains its target rank.
+\end{corollary}
+\begin{proof}
+Before every insertion of a remaining block the codimension exceeds
+$(q-1)M$. Those blocks are therefore independent. Restoring the lines
+increases the dimension one at a time up to the target.
+\end{proof}
+
+For smaller margins we can use \eqref{margin} directly, testing a
+batch of identical blocks just before its last insertion. The first
+batch can use the single-orbit estimate or a separately proved
+independence assertion.
+
+\section{The first cut and the lifts from pairs and triples}\label{first}
+
+From now through \sect{uniform} let $n\ge10$, $m=n-1$, $k=n-2$.
+For the tangent dimensions in \eqref{t} we write
+\[
+\begin{array}{lll}
+ h=s_n,&M=s_m,&S=s_k,\\
+ T=t(m,k)=h-3,&F=t(k,k-1)=M-3,&c=t(k,k-2)=h-10 .
+\end{array}
+\]
+For the first cut take $d=n$ in \eqref{filtration}. The double
+projection has target $B=\pr(m,m-1)$, the single projections have
+targets $A_+,A_-$, each a copy of $\pr(m,m)$, and there is no final
+space. For a Lagrangian $L$ of dimension $j$ let
+\[
+ R(L)=\Lambda^{j-1}L\ \subset\ \pr(j,j-1).
+\]
+Its dimension is $j$. We will use $R(L)$ as one block.
+
+A point containing $e$ or $f$ gives only $m$ dimensions in $B$.
+To obtain enough directions we need points projecting onto the whole
+pair. The next calculation applies also to the nonmaximal isotropic
+planes that arise at the second cut.
+
+\subsection{Planes projecting onto the pair}
+
+\begin{lemma}\label{onto}
+In $V_{j+1}=V_j\oplus\spn{e,f}$ let an isotropic $d$-plane project
+onto the pair, and let $K$ be its intersection with $V_j$.
+The double image of the tangent is the affine tangent at $[K]$ to the
+cone over $\IG(d-2,V_j)$. Put $g=2(j-d+2)$. In the kernel the
+combined single projection is injective and has a limit split into
+dimensions $(g,g-1)$, or $(g-1,g)$, with the double image fixed.
+\end{lemma}
+\begin{proof}
+The plane can be written
+\begin{equation}\label{fullpair}
+ K+\spn{e+x,f+y},\qquad
+ K\in\IG(d-2,V_j),\quad x,y\in U=K^\perp/K,\quad\omega(x,y)=-1 .
+\end{equation}
+Here lifts to $K^\perp$ give the same plane. Conversely, lifting
+$e,f$ inside the plane gives precisely these data, with $\dim U=g$.
+The double projection of a scaled wedge is the scaled wedge of $K$.
+Every infinitesimal motion of $K$ lifts. For example, one can complete
+a moving frame of $K$ to a symplectic basis locally, using nonzero
+basis minors to choose the partners and a symplectic basis of the
+complement, and transport $x,y$ in that basis. The scalar is free as
+well. This proves the tangent assertion.
+
+Fixing the double projection fixes both $K$ and the scalar in its
+wedge chart. The remaining variations satisfy the one equation
+\begin{equation}\label{variation}
+ \omega(\dot x,y)+\omega(x,\dot y)=0 .
+\end{equation}
+Its kernel has dimension $2g-1=t(j+1,d)-t(j,d-2)$ since $x,y$
+pair nontrivially. For a generator $\kappa$ of $[K]$, the single
+projections are, up to a common sign,
+$(\kappa\wedge\dot y,-\kappa\wedge\dot x)$. Wedging with $\kappa$
+is injective on $U$, proving that the final kernel is zero.
+
+Replace $(x,y)$ by $(\lambda x,\lambda^{-1}y)$. The equation for
+variations, in fixed coordinates on $U^2$, becomes
+\[
+ \omega(\dot x,y)+\lambda^2\omega(x,\dot y)=0.
+\]
+At $\lambda=0$ the variable $\dot y$ is free and $\dot x$ belongs
+to a hyperplane. A basis of this limit lifts by solving for a
+coordinate of $\dot x$ with nonzero constant coefficient. The inverse
+scaling gives the other order. Throughout, the tangent at $[K]$
+is unchanged.
+\end{proof}
+
+At the first cut $g=2$, so a plane as in \eqref{fullpair} contributes
+$T$ in $B$ and dimensions $2,1$ in the two single projections, in
+either order. By contrast, at $L+\spn e$ with $L\in X_m$, the mixed
+symmetric replacements involving $e$ project to all the wedges
+omitting one basis vector of $L$. They give $R(L)$ in $B$. The
+internal variations, including the radial direction, give the tangent
+at $[L]$ in $A_+$, and $e\mapsto f$ gives $[L]$ in $A_-$. This
+accounts for $m+M+1=h$. The symplectic interchange $e\mapsto f$,
+$f\mapsto-e$ reverses the two signs.
+
+\subsection{Recovering repeated columns}\label{groups}
+
+Changing a point containing $e$ into one projecting onto the pair
+increases the dimension assigned to $B$ by $T-m=M-2$. The example
+in \sect{intro} requires a finer adjustment. We arrange coincidences
+in $A_+$ and separate them in $B$ at the first nonzero order of
+a deformation.
+
+\begin{proposition}\label{lifts}
+For $a=2,3$ one can specialize $a$ tangents so that, after column
+operations, the limiting contributions in $(A_+,A_-,B)$ have dimensions
+\[
+ (aM-\alpha_a,\ a,\ am+\alpha_a),\qquad
+ \alpha_2=3,\qquad \alpha_3=8 .
+\]
+Each of the three entries is one block under $\Sp(V_m)$.
+\end{proposition}
+\begin{proof}
+Let $L_I$ be spanned by $f_i$ for $i\in I$ and $e_i$ otherwise
+in $V_m$. Use $L_{I_j}+\spn e$ for the first $a$ of the ordered sets
+\[
+ I_1=\varnothing,\qquad I_2=\{1,2\},\qquad I_3=\{1,3\}.
+\]
+Write $v_I$ for the wedge with these choices of letters in increasing
+index order. The tangent at $[L_I]$ has the lines of $v_I$ and
+$v_{I\mathbin{\triangle}\{i\}}$, and one more line for every $i<l$.
+The latter is generated by the chosen letters outside $i,l$ wedged with
+\[
+ e_i\wedge f_i-e_l\wedge f_l .
+\]
+This follows from the mixed symmetric replacement, using partners
+$f_i$ or $-e_i$ according to the initial letter. The zero coordinates
+of the weight identify the pair $i,l$ and the other coordinates
+identify the chosen letters. Thus equal weights in these bases
+give identical lines, and distinct lines are independent.
+
+Two centers differ at exactly two indices. They share the two
+intermediate single-letter changes and the difference vector for those
+indices. The three centers have just the line of $v_{\{1\}}$ in common.
+Consequently the loss in their union is $3$ for two centers and
+$3\cdot3-1=8$ for three. Their spaces $R(L_{I_j})$ already have
+disjoint monomial supports, since omitting one index cannot erase
+two differences.
+
+Keep the first input fixed. At the second and third use, respectively,
+$(b,\nu)=(4,2),(5,1)$ in the symplectic shear
+\begin{equation}\label{shear}
+ e\longmapsto e+t^\nu f_b,\qquad
+ e_b\longmapsto e_b+t^\nu f ,
+\end{equation}
+fixing the other letters. Normalize columns of a shared line to the
+same $e\wedge v$ before shearing. Every shared $v$ contains $e_b$,
+since the differences occur in the first three indices. Writing
+$v=e_b\wedge v'$ with the exterior sign included, the sheared column is
+\[
+ e\wedge v+
+ t^\nu(f_b\wedge v+e\wedge f\wedge v')
+ +t^{2\nu}f_b\wedge f\wedge v'.
+\]
+For each occurrence after the first, subtract the first column of its
+line, with that column's own deformation, and divide by $t^\nu$. The
+earlier column is fixed or has a larger exponent. The resulting
+limit has double projection $v'$. At the line common to all three,
+the two limits omit different indices, $4$ and $5$. All columns
+other than the repeated occurrences have their original limits.
+
+For a repeated all-single monomial, the new weight has only the
+index $b$ missing and an odd number of $f$'s on the first three
+indices. An original omission at $b$ has even parity there.
+For a repeated difference the new weight has three zero coordinates,
+the two indices of the difference and $b$. In both cases the missing
+index outside $\{1,2,3\}$ identifies the later input, and restoring
+$e_b$ recovers the repeated line. Each later input has only one
+occurrence of that line. Thus the $\alpha_a$ new projections are
+independent of one another and of all the original omissions.
+The surviving single columns are pure, with ranks $aM-\alpha_a$
+and $a$. All these dimensions sum to $ah$, as required.
+\end{proof}
+
+Write $G_a$ for the union span in $A_+$, $J_a$ for the span of the
+$a$ top wedges in $A_-$ and $W_a$ for the enlarged space in $B$.
+The first cut is summarized below. An entry is the dimension of
+one block. In particular $J_a$ is translated as a whole.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Input & $A_+$ & $A_-$ & $B$\\
+\midrule
+Plane containing $e$ & $M$ & $1$ & $m$\\
+Plane containing $f$ & $1$ & $M$ & $m$\\
+Plane projecting onto the pair & $2$ & $1$ & $T$\\
+Same, inverse scaling & $1$ & $2$ & $T$\\
+Group of $a$ planes & $aM-\alpha_a$ & $a$ & $am+\alpha_a$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two first rows produce separately movable lines in the single
+projections. The double projection contains only tangents, exterior
+powers and the $W_a$. To use Corollary~\ref{lines} there we need
+a second cut.
+
+\section{The second cut and individually movable lines}\label{second}
+
+We apply \eqref{filtration} only to $B=\pr(m,k)$, using the last
+pair of $V_m$ as the new $e,f$. The four spaces, in the order of
+projection, are
+\[
+ C=\pr(k,k-2),\qquad B_\pm=\pr(k,k-1),\qquad A_0=\pr(k,k).
+\]
+Write $D=D(k,k-2)$, $H=D(k,k-1)$ and $A=N_k$ for their respective
+dimensions. Thus $\dim B=D+2H+A$. We first examine the separate
+blocks in $B$. They readily give lines in three of the four spaces.
+The fourth, $C$, will require a controlled coincidence.
+
+\subsection{Three positions of a tangent}
+
+A tangent at a $k$-plane in $V_m$ has dimension $T$. We use the
+following specializations of its center.
+
+\paragraph{Inside $V_k$.}
+The center $L$ is Lagrangian in $V_k$. Its internal variations give
+the tangent of dimension $S$ in $A_0$. Replacing a frame vector by
+$e$ or $f$ gives $R(L)$ in each single space. These account for
+$S+2k=T$, with no double projection.
+
+\paragraph{Containing $e$.}
+Write the center as $\spn e+K$ for $K\in\IG(k-1,V_k)$. The mixed
+symmetric replacements involving $e$ project to the $k-1$ omissions
+of $K$ in $C$. In the kernel of the double projection, variations of $K$ and the scalar
+give a tangent of dimension $F$ in $B_+$, and $e\mapsto f$ gives
+the line $[K]$ in $B_-$. Replacing $e$ by a representative of
+$K^\perp/K$ in $V_k$ gives a two-plane in $A_0$, since wedging
+with a generator of $[K]$ kills exactly $K$ on $K^\perp$. The
+dimension sum is $(k-1)+F+1+2=T$. In particular the terms without
+$e,f$ in the mixed replacements cannot be counted a second time.
+
+\paragraph{Projecting onto the pair.}
+Lemma~\ref{onto} with $j=k,d=k$ gives the tangent of dimension $c$
+at a $(k-2)$-plane in $C$. Now $g=4$, so the remaining seven
+directions split as $4,3$ in either order, with zero final kernel.
+
+\subsection{Exterior powers and the blocks from the first cut}
+
+For $U=L+\spn e$ with $L$ Lagrangian in $V_k$, the space
+$R(U)=\Lambda^k U$ contributes $R(L)$ to $B_+$ and $[L]$ to $A_0$.
+For a Lagrangian $U$ projecting onto the pair, use \eqref{fullpair}
+with $\dim K=k-1$. Omitting one of the basis vectors of $K$ gives
+$\Lambda^{k-2}K$ in $C$, of dimension $k-1$. The two other omissions
+give the line $[K]$ in each of the single projections. The $k+1$
+dimensions of $R(U)$ are exhausted.
+
+For $W_a$ use the coordinates of Proposition~\ref{lifts}. The new
+cut index $m$ lies outside $\{1,2,3,4,5\}$. Every extra vector $v'$
+therefore contains the new $e$ and omits the new $f$. The original
+omissions give $a$ independent top wedges in $A_0$ and $a$ smaller
+exterior powers in $B_+$. The extra vectors remain independent with
+the latter after factoring out their common $e$. Thus we get one
+block of dimension $ak+\alpha_a$ in $B_+$ and one of dimension $a$
+in $A_0$.
+
+\subsection{A line in the double projection}
+
+\begin{lemma}\label{one}
+Two blocks of the form $R(U)$ can be specialized together to give
+one line in $C$, a block of dimension $2k-1$ in $B_+$ and a
+two-plane in $A_0$.
+\end{lemma}
+\begin{proof}
+Take $U_i=\spn e+L_i$, where
+\[
+ L_1=\spn{e_1,e_2,\ldots,e_k},\qquad
+ L_2=\spn{f_1,e_2,\ldots,e_k}.
+\]
+Their plus parts share exactly one monomial,
+$v=e_2\wedge\cdots\wedge e_k$ after dropping $e$. Their top wedges
+in $A_0$ are independent. Apply \eqref{shear} with $b=2,\nu=1$
+to the second input. Subtract the two lifts of $e\wedge v$ and divide
+by $t$. The limiting column has double projection
+$e_3\wedge\cdots\wedge e_k$ up to sign. Every other limiting column
+has double projection zero. The remaining single columns have rank
+$2k-1$ and both top wedges survive. This accounts for $2(k+1)$
+dimensions.
+\end{proof}
+
+The line in $C$ is the entire contribution of the pair to that
+space. Translating each pair separately thus gives independently
+movable lines there. The same pair contributes a \emph{single}
+two-plane in $A_0$. Separating its generators in the insertion
+argument would give an unjustified degree of freedom.
+
+\subsection{The four lists and their simultaneous realization}
+
+The table records the dimensions of the individual blocks. Counts
+include both orientations. Interchanging $e,f$ with a sign exchanges
+the two single columns, and we keep the indicated orientation for
+$W_a$. In this row the group size is denoted by $a'$ to distinguish
+it from the total number of planes used below.
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Block in $B$ & Count & $A_0$ & $B_+$ & $B_-$ & $C$\\
+\midrule
+Tangent inside $V_k$ & $x$ & $S$ & $k$ & $k$ & ---\\
+Tangent containing $e$ & $\ell$ & $2$ & $F$ & $1$ & $k-1$\\
+Tangent projecting onto the pair & $z$ & --- & $4$ & $3$ & $c$\\
+$R(U)$ with $e\in U$ & $y$ & $1$ & $k$ & --- & ---\\
+$R(U)$ projecting onto the pair & $v$ & --- & $1$ & $1$ & $k-1$\\
+Pair of exterior powers & $P$ & $2$ & $2k-1$ & --- & $1$\\
+$W_{a'}$, $a'=2,3$ & $p,q$ & $a'$ & $a'k+\alpha_{a'}$ & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+In a single space the $k$-dimensional blocks of the first and fourth
+rows are both of the form $R(L)$. In $C$ the $(k-1)$-dimensional
+blocks in rows two and five are both of the form $\Lambda^{k-2}K$.
+These identifications allow those entries to be counted in common
+orbits.
+
+\begin{proposition}\label{reassemble}
+Suppose both cuts satisfy the sign condition of Lemma~\ref{projection}
+and all six lists in $A_\pm,A_0,B_\pm,C$ attain their target ranks
+under independent translations of their blocks. Then $r$ general
+tangents to $\widehat X_n$ attain their target rank.
+\end{proposition}
+\begin{proof}
+First work in $B$ with the limiting columns of Lemma~\ref{one}.
+Choose the $\Sp(V_k)$ translations of the units simultaneously for
+the four lists, using the common open set of \sect{principles}.
+Move the hyperplanes of \eqref{variation} away from their split
+limits. A nonzero minor of the combined single projection persists.
+The double images and the contributions to the last kernel stay
+fixed. Lemma~\ref{projection} therefore gives the required rank in
+$B$ with only the paired exterior powers still in their limit.
+Moving the paired columns off that limit by \eqref{shear} preserves
+a minor of this rank in $B$.
+
+We have proved a nonempty open rank condition on the original
+product of $\Sp(V_m)$ parameters of the $B$ blocks. In particular
+the coincidences used in the second cut need no longer be imposed.
+Intersect this open set with the two rank conditions for $A_\pm$.
+Undo the first-cut hyperplane limits, apply Lemma~\ref{projection},
+and finally move the groups of Proposition~\ref{lifts} off their
+limits. The resulting columns come from actual tangents, which proves
+the assertion by openness.
+\end{proof}
+
+\section{Integer choices at the two critical orders}\label{counts}
+
+We now choose the multiplicities in the two tables. The aim is to
+fill several components exactly, to put the entire discrepancy in
+components of the appropriate sign, and to keep many movable lines
+in every list. We give one rule for both critical orders. The few
+changes needed in small dimensions are recorded in \sect{finite}.
+
+\subsection{Balancing the first cut}
+
+Fix $r$ in \eqref{critical} and put
+\[
+ E=rh-N_n,\qquad B_0=D(m,m-1),\qquad d=M-2=T-m .
+\]
+Here $E$ is the signed excess. The capacities satisfy
+$N_n=2N_m+B_0$ and $B_0=A+2H+D$.
+Take $b$ planes projecting onto the whole pair and $a=r-b$ planes
+containing one basis vector. Of the latter take $i$ containing $e$
+and $a-i$ containing $f$. Group some of the $i$ into $p$ disjoint
+pairs and $q$ disjoint triples. The number grouped and the total
+number of lifted columns are
+\[
+ u=2p+3q,\qquad \delta=3p+8q .
+\]
+Of the $b$ planes projecting onto the pair, give $j$ the single
+dimensions $(2,1)$ and the rest $(1,2)$. The first table gives
+\begin{equation}\label{load1}
+ \begin{aligned}
+ \operatorname{load}(B)&=mr+db+\delta,\\
+ \operatorname{load}(A_+)&=r+(M-1)i+j-\delta,\\
+ \operatorname{load}(A_-)&=r+(M-1)(a-i)+b-j .
+ \end{aligned}
+\end{equation}
+Set the second equal to $N_m$. If the first is $B_0+e$, the
+excesses in $(A_+,A_-,B)$ are $(0,E-e,e)$. It suffices to have $e$
+between $0$ and $E$, in either order.
+
+The general rule fills $B$ exactly. Choose
+\begin{equation}\label{doublebalance}
+ \begin{aligned}
+ b&=\floor{\frac{B_0-mr-14}{d}},& \delta&=B_0-mr-db,\\
+ q&=(-\delta)\bmod 3,& p&=(\delta-8q)/3 .
+ \end{aligned}
+\end{equation}
+We take residues in $\{0,1,2\}$. The choice of $14$ ensures that
+$\delta$ is representable. For $14,15,16$ the respective expressions
+are $2\cdot3+8$, $5\cdot3$ and $2\cdot8$. Increasing $\delta$ by
+three simply increases $p$ by one. To fill $A_+$ take
+$J=\lfloor b/2\rfloor$ and put
+\begin{equation}\label{singlebalance}
+ i=\floor{\frac{N_m-r+\delta-J}{M-1}},\qquad
+ j=N_m-r+\delta-(M-1)i .
+\end{equation}
+
+Triples are needed for some residues. For instance, when
+$n=38$ there is a single critical integer $r=917\,015\,325\,781\,638\,545$,
+with $rh=N_n$. We have $d=702$ and
+\[
+ B_0-37r=702\cdot417\,418\,916\,099\,774\,603+119 .
+\]
+Varying $b$ and making transfers of three leaves the residue modulo
+three unchanged. The remaining $119$ dimensions can instead be obtained
+as $37\cdot3+8$. Thus even arbitrary numbers of pairs would not suffice
+for this particular splitting rule.
+
+\subsection{Balancing the second cut}
+
+There are $b$ tangents in $B$, along with $a-u$ ordinary exterior
+powers and $p,q$ blocks of types $W_2,W_3$. We use the counts
+$x,\ell,z,y,v,P$ in the second table. The loads in $A_0$ and $C$
+are respectively
+\[
+ Sx+2\ell+y+2P+u,\qquad cz+(k-1)(\ell+v)+P.
+\]
+To make these $A$ and $D$, subject to $x+\ell+z=b$ and
+$y+v+2P=a-u$, it is enough to choose $x,z$ and set
+\begin{equation}\label{secondcounts}
+ \begin{aligned}
+ \ell&=b-x-z,& v&=Sx+2\ell+a-A,\\
+ P&=D-cz-(k-1)(\ell+v),& y&=a-u-v-2P .
+ \end{aligned}
+\end{equation}
+The counts $v,P,y$ provide the lines needed in $B_\pm,C,A_0$.
+To give all three a substantial share of the exterior powers, first
+work over the reals with $v_*=a/3$ and $P_*=a/6$. Substitution gives
+\begin{equation}\label{center}
+ \begin{pmatrix}S-2&-2\\-(k-1)&c-k+1\end{pmatrix}
+ \binom{x_*}{z_*}=\binom{X}{Z},\qquad
+ \begin{aligned}
+ X&=A-2b-2a/3,\\
+ Z&=D-(k-1)(b+a/3)-a/6 .
+ \end{aligned}
+\end{equation}
+Round $x_*,z_*$ to nearest integers $x,z$, with ties to even. Recompute
+the other counts by \eqref{secondcounts} so that both equalities
+remain exact.
+
+To balance the two single spaces put $L=\lfloor\ell/2\rfloor$,
+$Y=\lfloor y/2\rfloor$, $Q=\lfloor P/2\rfloor$. Use the displayed
+orientation for $L,Y,Q$ of the units in rows two, four and six,
+respectively, and the reverse orientation for the others in those
+rows. Among the $z$ units of row three let $w$ contribute four
+dimensions on the plus side. Then
+\begin{equation}\label{plus}
+ \operatorname{load}(B_+)=
+ k(x+Y+u)+LF+(\ell-L)+3z+w+(2k-1)Q+v+\delta .
+\end{equation}
+The coefficient of $w$ is one. Choose it to make this load $H$.
+The excesses in $(A_0,B_+,B_-,C)$ are then $(0,0,e,0)$.
+
+\paragraph{The example revisited.}
+At $n=13$ the first cut gives $a=18\,164$, $b=10\,906$,
+$p=10$, $q=1$ and $u=23$. Now $k=11$, $S=67$, $c=82$,
+$A=208\,012$ and $H=D=326\,876$. Rounding gives
+$x=2\,756$, $z=2\,525$, so $\ell=5\,625$ and $v=6\,054$.
+Before using the pairs of Lemma~\ref{one} the contribution to $C$ is
+\[
+ 82\cdot2\,525+10(5\,625+6\,054)=323\,840 .
+\]
+The $3\,036$ pairs give exactly the missing $3\,036$ lines. For
+fixed $x$, increasing $z$ by one decreases $\ell$ by one and $v$ by
+two, changing the displayed count by $82-30=52$. Since
+$3\,036\equiv20\pmod{52}$, varying $z$ alone would not balance this
+choice of $x$. More importantly, setting the lines aside gives
+room to prove independence of all the other blocks.
+
+\section{Uniform estimates from dimension twenty onward}\label{uniform}
+
+We show that rounding the two real counts leaves a positive fraction
+of the inputs available as lines in every list. This fraction is
+large enough to absorb both the discrepancy $E$ and the margin in
+Corollary~\ref{lines}. All terminating decimals in the proof denote
+exact rationals.
+
+\begin{proposition}\label{large}
+For $n\ge20$ and either critical order, the choices
+\eqref{doublebalance}--\eqref{plus} are feasible and the six lists attain
+their target ranks.
+\end{proposition}
+
+\subsection{Bounds for the capacities}
+
+We have $|E|<h$ and
+\begin{equation}\label{R}
+ r\ge R=100n^4 .
+\end{equation}
+Indeed $N_{20}=24\,466\,267\,020\ge100\cdot20^4s_{20}$, and
+\[
+ \frac{N_{n+1}}{N_n}=\frac{4n+6}{n+3}>3,\qquad
+ \frac{(n+1)^4s_{n+1}}{n^4s_n}\le(1+1/n)^6<3 .
+\]
+Taking the floor preserves the integer lower bound. In particular
+$.999\le N_n/(rh)\le1.001$. Write $K=(4n-2)(4n+2)$,
+$U=(n+1)(n+2)$ and $V=3(n-2)(n-3)$. Binomial cancellation gives
+\[
+ \frac{B_0}{N_n}=\frac{n-1}{2n+1},\qquad
+ \frac{A}{N_n}=\frac U K,\qquad
+ \frac{D}{N_n}=\frac V K .
+\]
+For instance, the two cuts give $B_0=N_n-2N_{n-1}$,
+$H=N_{n-1}-2N_{n-2}$ and $D=N_n-4N_{n-1}+3N_{n-2}$.
+
+We will use
+\begin{equation}\label{ratios}
+ .46\le\frac{B_0}{rh}\le .51,\qquad
+ .061\le\frac{A}{rh}\le .075,\qquad
+ .14\le\frac D{rh}\le .19
+\end{equation}
+and
+\begin{equation}\label{sizes}
+ \begin{gathered}
+ 200\le h\le .53n^2,\qquad m\le .1h,\qquad
+ .89h\le d,\qquad d+13\le h,\\
+ S-2\ge .8h,\qquad c-k+1\ge .86h .
+ \end{gathered}
+\end{equation}
+For an explicit polynomial check set $t=n-20$.
+After clearing denominators, the table gives the coefficients
+of each difference in the basis $1,t,\binom t2$. The left half
+includes the factors $999$ and $1001$ for rounding. The right half
+uses $d=h-n-2$, $S=h-2n+1$ and $c=h-10$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{\qquad}lrrr@{}}
+\toprule
+Difference & $1$ & $t$ & $\binom t2$ & Difference & $1$ & $t$ & $\binom t2$\\
+\midrule
+$999m-460(2n+1)$ &121&79&0 & $h-200$ &11&21&1\\
+$510(2n+1)-1001m$ &1891&19&0 & $h-10m$ &21&11&1\\
+$999U-61K$ &71382&3940&46 & $h-d-13$ &9&1&0\\
+$75K-1001U$ &17238&5156&398 & $100d-89h$ &121&131&11\\
+$999V-140K$ &21642&16052&1514 & $5(S-2)-4h$ &6&11&1\\
+$190K-1001V$ &296322&16532&74 & $100(c-k+1)-86h$ &254&194&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row is a quadratic or linear identity and all entries are
+nonnegative. The remaining upper bound on $h$ follows from
+$53n^2-100h=100+70t+3t^2$. This proves
+\eqref{ratios}--\eqref{sizes} for every integer $n\ge20$.
+
+\subsection{Feasibility of the first cut}
+
+By \eqref{doublebalance}, $14\le\delta\le d+13$, $p,q\ge0$ and
+$u\le\delta\le h$. Since $b=(B_0-mr-\delta)/d$, the bounds above give
+\[
+ .46-.1-1/r\le b/r\le .51/.89 .
+\]
+In particular
+\begin{equation}\label{ab}
+ .35r\le b\le .60r,\qquad .40r\le a\le .65r .
+\end{equation}
+Equation~\eqref{singlebalance} gives $J\le j\le J+M-2\le b$, where the
+last inequality follows from $b\ge .35R$ and $M\le h$. Subtracting
+the two single loads in \eqref{load1} and using $e=0$ gives
+\[
+ (2i-a)(M-1)+2j-b-\delta=-E.
+\]
+Since $|2j-b|\le2h$, this implies $|i-a/2|\le2h$.
+Thus $i-u$ and $a-i$ are both at least $.20r-3h\ge r/10$.
+The groups are available, and in each of $A_+,A_-$ the ordinary
+points of the opposite orientation alone provide at least $r/10$
+separately translated lines.
+
+
+\subsection{Rounding the second cut}
+
+From \eqref{ratios}--\eqref{ab} we obtain
+\[
+ .05\le X/(rh)\le .075,\qquad .03\le Z/(rh)\le .19 .
+\]
+Here $2b+2a/3\le2r$ and $(k-1)(b+a/3)+a/6\le(.1h+1)r$.
+The matrix of \eqref{center} has determinant at least
+$.8\cdot .86h^2-2(k-1)>0$, and all entries of its inverse are
+positive. Thus $x_*,z_*>0$. Since $S-2,c-k+1\le h$ and the
+off-diagonal entries are negative, $x_*\ge .05r$ and $z_*\ge .03r$. For upper bounds, multiply
+the matrix by $(.10r,.24r)^{\mathsf T}$. After division by $rh$,
+the two entries are bounded below, respectively, by
+\[
+ .10\cdot .8-.48/h\ge .075,\qquad
+ .24\cdot .86-.10\cdot .1\ge .19 .
+\]
+Applying the positive inverse gives
+\[
+ .05r\le x_*\le .10r,\qquad .03r\le z_*\le .24r .
+\]
+In particular the rounded $x,z$ are positive and
+$\ell=b-x-z\ge .01r-1\ge0$.
+
+Rounding changes $\ell$ by at most one and $v$ by at most
+$(S-2)/2+1\le h$, since $v=(S-2)x-2z+2b+a-A$. Hence
+\[
+ |P-a/6|\le c/2+(k-1)(1+h)\le2nh .
+\]
+The identities \eqref{secondcounts} and $u\le h$ now imply
+\begin{equation}\label{many}
+ \begin{aligned}
+ v&\ge .40r/3-h             &&\ge r/10,\\
+ P&\ge .40r/6-2nh           &&\ge r/20,\\
+ y&\ge .40r/3-2h-4nh        &&\ge r/10.
+ \end{aligned}
+\end{equation}
+The last inequalities follow respectively from
+$r\ge30h$, $r\ge120nh$ and $r\ge30(2h+4nh)$, all consequences
+of \eqref{R} and $h\le n^2$. In particular there are enough ordinary
+exterior powers to make the $P$ pairs.
+
+It remains to check the orientation count $w$. At the real value
+$w=z/2$ the absolute difference between the two single loads is at most
+\[
+ (F-1)+k+(2k-1)+ku+\delta .
+\]
+The first three terms bound the effects of rounding down the halves
+of $\ell,y,P$. The last two are the entire contribution of the first
+groups to $B_+$. The loads sum to $2H$, and increasing $w$ by one
+adds one on the plus side and subtracts one on the minus side. Thus
+the correction to $z/2$ is at most half the displayed bound, hence
+at most $2nh$ by $u,\delta,F\le h$. Since
+$z/2\ge .015r-1/2\ge2nh$, the integer solution of \eqref{plus} with
+load $H$ belongs to $[0,z]$.
+
+\subsection{Completing the six sums}
+
+There are $y$ separate lines in $A_0$, at least $v$ in each of
+$B_\pm$, and $P$ in $C$. Together with the first cut this gives at
+least $r/20$ such lines in each list. Every block has dimension at
+most $3h$ by the two tables. All excesses vanish except $E$ in
+$A_-$. Once we remove the separate lines, the ambient dimension
+minus the remaining load in each list is at least
+\[
+ r/20-h\ \ge\ 5n^4-h\ \ge\ 9h^2 .
+\]
+The last step uses $h\le .53n^2$ and $n\ge20$.
+Corollary~\ref{lines} with block bound $3h$ proves
+Proposition~\ref{large}. The sign conditions hold at both cuts,
+so Proposition~\ref{reassemble} and \eqref{critical} prove
+Theorem~\ref{main} for all $n\ge20$.
+
+\section{Finite certificates and completion of the proof}\label{finite}
+
+In small dimensions there may be too few lines for the uniform
+margin $9h^2$. Through $n=9$ the two critical ranks can be computed
+from a single tangent matrix. For $10\le n\le19$ we keep the two
+cuts and use the sharper insertion estimates of Lemma~\ref{insert}
+one batch at a time. The only connection between these computations
+is a list of independent tangents for $X_9$, used at $n=10$.
+
+\subsection{Integral tangent matrices}
+
+The table gives ranks over the indicated prime fields. Each nonzero
+minor modulo a prime is the reduction of a nonzero integral minor
+of actual tangent columns, hence gives a lower bound over $\C$.
+The upper bounds come from \sect{diff} and Proposition~\ref{four}.
+\begin{center}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$n$ & Orders & Ranks & Field\\
+\midrule
+3 & $2$ & $14$ & $\FF_{101}$\\
+4 & $1,2,3,4,5$ & $11,22,32,40,42$ & $\FF_{101}$\\
+5 & $8,9$ & $128,132$ & $\FF_2$\\
+6 & $19,20$ & $418,429$ & $\FF_2$\\
+7 & $49,50$ & $1421,1430$ & $\FF_2$\\
+8 & $131,132$ & $4847,4862$ & $\FF_2$\\
+9 & $365,366$ & $16790,16796$ & $\FF_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $n=3,4$ take the points of \sect{small} in order.
+The function \texttt{exceptions} computes the two rows by sparse
+elimination in the full exterior basis modulo $101$. The function
+\texttt{fourth\_minor} checks the row masks and computes the determinant
+at $(4,4)$ over the integers by fraction-free elimination.
+
+For $5\le n\le9$, take $r_+$ symmetric matrices of zeros and ones.
+Start a fresh Python \texttt{Random} generator with seed six at
+$n=5$ and seed one otherwise. For each $i\le j$ in lexicographic
+order, draw one \texttt{getrandbits(1)} value for each matrix in
+increasing order, using it at both symmetric positions, just once
+on the diagonal. For a resulting matrix $(a_{ij})$ apply the integral
+symplectic map
+\[
+ e_i\longmapsto e_i+\sum_j a_{ij}f_j,\qquad f_i\longmapsto f_i
+\]
+to the entire tangent at the coordinate plane $E$. This constructs
+the columns at its graph. The seeds merely specify integer points.
+Their ranks are checked exactly.
+
+\paragraph{Construction modulo two.}
+The function \texttt{binary\_case} stores a row as a string of bits,
+one per column, with the first tangent in the least significant
+$s_n$ positions. Initially every block is the tangent at $E$.
+For the elementary substitution $e_i\mapsto e_i+f_j$, a source row
+containing $e_i$ and missing $f_j$ is added to the row with $e_i$
+replaced by $f_j$, restricted to the blocks with the selected bit.
+For $i<j$ the two substitutions are performed successively, so their
+quadratic term is retained. Exterior signs disappear modulo two.
+An independent signed expansion of the first graph checks every row
+of its tangent.
+
+Retain the rows with at most $i$ letters from the first $i$ pairs
+for every $1\le i\le n$. The program checks that there are $N_n$
+of these rows. Since any submatrix gives a lower bound for rank,
+we need no basis assertion in characteristic two.
+
+\paragraph{Two ranks in one elimination.}
+The function \texttt{binary\_ranks} processes columns from highest
+to lowest bit in windows of at most nine positions. It keeps one
+pivot per leading position. When a row clears the current window,
+the sum of the pivot rows used to clear it can be saved under its
+original window bits. Adding that same sum to another row with
+those bits is a valid elimination step. Rows with a nonzero remainder
+below the window pass to the next one.
+
+Counting all pivots gives the rank for $r_+$. After deletion of
+the first block the echelon rows with leading positions outside that
+block remain independent, and the other rows restrict to zero.
+Counting the former gives the rank for $r_-=r_+-1$. In particular
+$365$ independent tangents to $\widehat X_9$ have been exhibited.
+
+\subsection{The eighteen remaining critical orders}
+
+For $n=10,11$ use $b=358,1100$, respectively, with $p=q=0$, and
+take $(x,z)=(106,94),(312,226)$, respectively. At $n=12$ use
+$b=3437$ and $p=q=0$ for the lower order, and use $J=b-M+2$
+in \eqref{singlebalance} at both orders. These are the only changes to
+\sect{counts}. The next table lists all distinct critical orders
+with the choices needed to reconstruct both cuts. The last column
+is the smallest difference between the space available before a
+tested insertion and the strict threshold of Lemma~\ref{insert}.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$n$ & $r$ & $E$ & $b$ & $p$ & $q$ & $e$ & $x$ & $z$ & $P$ & Gap\\
+\midrule
+10 & 1049 & $-42$ & 358 & 0 & 0 & $-1$ & 106 & 94 & 289 & 11 \\
+10 & 1050 & 14 & 358 & 0 & 0 & 8 & 106 & 94 & 282 & 13 \\
+\addlinespace[1.5pt]
+11 & 3104 & $-44$ & 1100 & 0 & 0 & 0 & 312 & 226 & 406 & 15 \\
+11 & 3105 & 23 & 1100 & 0 & 0 & 10 & 312 & 226 & 398 & 7 \\
+\addlinespace[1.5pt]
+12 & 9403 & $-63$ & 3437 & 0 & 0 & $-38$ & 916 & 760 & 939 & 396 \\
+12 & 9404 & 16 & 3437 & 9 & 0 & 0 & 916 & 760 & 930 & 387 \\
+\addlinespace[1.5pt]
+13 & 29070 & 0 & 10906 & 10 & 1 & 0 & 2756 & 2525 & 3036 & 2308 \\
+\addlinespace[1.5pt]
+14 & 91460 & $-85$ & 35077 & 13 & 2 & 0 & 8468 & 8435 & 9278 & 8329 \\
+14 & 91461 & 21 & 35077 & 14 & 0 & 0 & 8468 & 8435 & 9267 & 8318 \\
+\addlinespace[1.5pt]
+15 & 292212 & $-18$ & 114201 & 36 & 0 & 0 & 26490 & 28357 & 29427 & 28218 \\
+15 & 292213 & 103 & 114201 & 26 & 2 & 0 & 26490 & 28357 & 29415 & 28206 \\
+\addlinespace[1.5pt]
+16 & 946312 & $-46$ & 375922 & 12 & 2 & 0 & 84179 & 95958 & 95617 & 94106 \\
+16 & 946313 & 91 & 375922 & 7 & 2 & 0 & 84179 & 95958 & 95604 & 94093 \\
+\addlinespace[1.5pt]
+17 & 3101550 & 0 & 1249809 & 35 & 0 & 0 & 271236 & 326788 & 309330 & 307472 \\
+\addlinespace[1.5pt]
+18 & 10274785 & $-170$ & 4192858 & 7 & 1 & 0 & 884770 & 1119715 & 1012740 & 1010487 \\
+18 & 10274786 & 2 & 4192857 & 52 & 1 & 0 & 884770 & 1119715 & 1012755 & 1010502 \\
+\addlinespace[1.5pt]
+19 & 34367122 & $-118$ & 14182269 & 38 & 0 & 0 & 2917998 & 3859023 & 3363173 & 3360474 \\
+19 & 34367123 & 73 & 14182269 & 32 & 0 & 0 & 2917998 & 3859023 & 3363157 & 3360458 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each row the functions \texttt{plan} and \texttt{replay} compute
+the counts using integer arithmetic and rational rounding. In addition
+to the identities in the two tables they check
+\[
+ \begin{gathered}
+ p,q\ge0,\quad u\le i\le a,\quad 0\le j\le b,\quad
+ x,\ell,z,v,P,y\ge0,\quad 0\le w\le z,\\
+ \min(0,E)\le e\le\max(0,E).
+ \end{gathered}
+\]
+More explicitly, the numbers of separately movable lines and the
+excesses used in the test are
+\[
+\begin{array}{c|cccccc}
+ &A_+&A_-&A_0&B_+&B_-&C\\ \hline
+ \text{lines}&a-i+b-j&i-u+j&y&\ell-L+v&L+v&P\\
+ \text{excess}&0&E-e&0&0&e&0 .
+\end{array}
+\]
+One obtains the other blocks by reading the two cut tables with
+the orientation counts of \sect{counts}. The program adds their
+dimensions, checks each excess and checks that the six target ranks
+sum to $\min(N_n,rh)$.
+
+For clarity, here is the insertion test that gives the last column.
+After reserving the lines, order the batches of the remaining blocks
+by decreasing dimension, breaking ties by decreasing multiplicity.
+Distinct orbits of equal dimension remain separate. If $t$ copies
+of a $q$-plane are next and $R'$ is the space left before the batch,
+the space just before its last insertion is $R'-(t-1)q$. For the
+initial batch the test is
+\[
+ R'-(t-1)q>q(q-1)/2.
+\]
+For each subsequent batch the threshold is $(q-1)M'$, where $M'$ is
+the largest individual dimension already inserted. The order makes
+this a bound for earlier members of the current batch as well.
+All preceding insertions of the batch have at least as much space.
+The only initial batches exempt from the test are the ordinary
+tangents in $A_\pm$ at $n=10$. Their multiplicities are at most
+$365$, so independence follows by deletion from the witness for
+$n=9$.
+
+For example, the minimum gap occurs at $n=11$, $r=3105$. The $C$
+list has capacity $23\,256$, with $226$ tangents of dimension $57$,
+$562+685=1247$ blocks of dimension eight and $398$ lines.
+Before the last eight-dimensional insertion there is room for
+$23\,256-226\cdot57-1246\cdot8=406$ dimensions. The threshold is
+$7\cdot57=399$, giving the gap of seven. The positive gaps in
+every row prove independence before the lines are restored.
+The lines then give the target ranks by irreducibility.
+
+\subsection{Scope of the computation}
+
+The standard-library program \texttt{verify.py} constructs the
+matrices and computes the finite allocations afresh. Its functions
+\texttt{lifts} and \texttt{check\_local} also test signed columns for
+the two shears, the triple with two distinct exponents, the descendants
+of $W_a$, and sample ranks of successive projections for $10\le n\le20$.
+The samples use the infinitesimal transformations
+\[
+ v\longmapsto\omega(u,v)w+\omega(w,v)u
+\]
+for basis vectors $u,w$. They span the symplectic Lie algebra, since
+pairing with $\omega$ identifies it with symmetric bilinear forms.
+These tests supplement the geometric proofs of
+Sections~\ref{first} and~\ref{second}.
+
+For the estimates of \sect{uniform}, the program checks cleared
+polynomials of degree at most seven. If $\Delta f(n)=f(n+1)-f(n)$,
+then for such a polynomial
+\[
+ f(20+t)=\sum_{j=0}^7\Delta^j f(20)\binom tj .
+\]
+This follows by successive differences of the binomial polynomials.
+The code checks nonnegativity of the eight coefficients for each
+polynomial and vanishing of the next difference at $20$. The degree
+bound follows directly from the formulas, the highest possible degree
+coming from comparison of consecutive $n^4s_n$ with Catalan growth.
+Further evaluations, including $n=38$ and $n=1000$, are consistency
+checks. The general estimates in \sect{uniform} prove the infinite
+range independently of these evaluations.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The calculation in \sect{small} proves the assertion for $n=3,4$.
+The integral specializations above attain both critical ranks for
+$5\le n\le9$. For $10\le n\le19$ the eighteen rows verify feasibility,
+the sign conditions and the required ranks in all six lists.
+For $n\ge20$ Proposition~\ref{large} gives these conclusions uniformly.
+Proposition~\ref{reassemble} now yields the critical ranks in both
+ranges. Deleting and adjoining summands as in \sect{diff} gives
+every order. Projectivization subtracts one, and the filling orders
+follow from the dimensions.
+\end{proof}
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{FMR}
+A.~Barbosa Freire, A.~Massarenti and R.~Rischter,
+\emph{Projective aspects of the geometry of Lagrangian Grassmannians and
+Spinor varieties}, Bull. Sci. Math. \textbf{159} (2020), 102829.
+\doi{10.1016/j.bulsci.2019.102829}.
+
+\bibitem{BDG}
+K.~Baur, J.~Draisma and W.~A. de Graaf,
+\emph{Secant dimensions of minimal orbits: computations and conjectures},
+Exp. Math. \textbf{16} (2007), no.~2, 239--250.
+\doi{10.1080/10586458.2007.10128997}.
+
+\bibitem{BC}
+A.~T.~Blomenhofer and A.~Casarotti,
+\emph{Nondefectivity of invariant secant varieties},
+\arxiv{2312.12335v2} (2024).
+
+\bibitem{BCJ}
+A.~T.~Blomenhofer and A.~Casarotti,
+\emph{On defectivity of joins, reducible secants and Fr\"oberg's conjecture},
+\arxiv{2509.10443} (2025).
+
+\bibitem{BB}
+A.~Boralevi and J.~Buczy\'nski,
+\emph{Secants of Lagrangian Grassmannians},
+Ann. Mat. Pura Appl. (4) \textbf{190} (2011), no.~4, 725--739.
+\doi{10.1007/s10231-010-0171-0}. \arxiv{1006.1925v2}.
+
+\bibitem{Spin}
+Q.~Peng and P.~Wu,
+\emph{Secant Dimensions of Complex Spinor Varieties},
+December 30, 2026.
+\href{https://github.com/zxcipo753/spinor-variety-secant-dimension-all-dimensions}{GitHub repository},
+commit \href{https://github.com/zxcipo753/spinor-variety-secant-dimension-all-dimensions/commit/fa4537f}{\texttt{fa4537f}}.
+
+\bibitem{Chow}
+Q.~Peng and P.~Wu,
+\emph{Secants of Chow varieties of split forms and the quadratic exception},
+December 30, 2026. \doi{10.5281/zenodo.25801263}.
+
+\bibitem{Russo}
+F.~Russo, \emph{Projective duality and non-degenerated symplectic
+Monge--Amp\`ere equations}, Banach Center Publ. \textbf{117} (2019),
+113--144. \doi{10.4064/bc117-4}.
+
+\end{thebibliography}
+\end{document}
